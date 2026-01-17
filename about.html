@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About AutoHub - Your trusted partner in finding the perfect vehicle since 2015">
+  <title>About Us - AutoHub</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* About Hero */
+    .about-hero {
+      padding: 140px 0 80px;
+      background: linear-gradient(135deg, var(--light-orange) 0%, #FFE4D6 100%);
+    }
+    .about-hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-hero-text h1 {
+      font-size: var(--text-5xl);
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+    .about-hero-text p {
+      font-size: var(--text-lg);
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .about-hero-image {
+      position: relative;
+    }
+    .about-hero-image img {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+    }
+    .experience-badge {
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      background: var(--primary-orange);
+      color: white;
+      padding: 20px 28px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    .experience-badge .number {
+      font-size: var(--text-4xl);
+      font-weight: var(--font-weight-bold);
+      display: block;
+    }
+    .experience-badge .label {
+      font-size: var(--text-sm);
+    }
+
+    /* Mission Section */
+    .mission-section {
+      padding: 80px 0;
+    }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .mission-card {
+      text-align: center;
+      padding: 40px 24px;
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      transition: all var(--transition-base);
+    }
+    .mission-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl);
+    }
+    .mission-icon {
+      width: 72px;
+      height: 72px;
+      background: var(--light-orange);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .mission-icon svg {
+      width: 32px;
+      height: 32px;
+      color: var(--primary-orange);
+    }
+    .mission-card h3 {
+      font-size: var(--text-xl);
+      margin-bottom: 12px;
+    }
+    .mission-card p {
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    /* Story Section */
+    .story-section {
+      padding: 80px 0;
+      background: var(--dark-bg);
+      color: white;
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .story-image img {
+      width: 100%;
+      border-radius: var(--radius-lg);
+    }
+    .story-content h2 {
+      font-size: var(--text-4xl);
+      margin-bottom: 24px;
+    }
+    .story-content p {
+      color: rgba(255,255,255,0.8);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .story-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .story-stat h4 {
+      font-size: var(--text-3xl);
+      color: var(--primary-orange);
+      margin-bottom: 4px;
+    }
+    .story-stat p {
+      font-size: var(--text-sm);
+      margin: 0;
+    }
+
+    /* Team Section */
+    .team-section {
+      padding: 80px 0;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    .team-card {
+      text-align: center;
+    }
+    .team-image {
+      position: relative;
+      margin-bottom: 20px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .team-image img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      transition: transform var(--transition-base);
+    }
+    .team-card:hover .team-image img {
+      transform: scale(1.05);
+    }
+    .team-social {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+    .team-card:hover .team-social {
+      opacity: 1;
+    }
+    .team-social a {
+      width: 36px;
+      height: 36px;
+      background: white;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+      transition: all var(--transition-fast);
+    }
+    .team-social a:hover {
+      background: var(--primary-orange);
+      color: white;
+    }
+    .team-card h3 {
+      font-size: var(--text-lg);
+      margin-bottom: 4px;
+    }
+    .team-card p {
+      color: var(--text-light);
+      font-size: var(--text-sm);
+    }
+
+    /* Values Section */
+    .values-section {
+      padding: 80px 0;
+      background: var(--light-orange);
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .value-card {
+      display: flex;
+      gap: 20px;
+      padding: 28px;
+      background: white;
+      border-radius: var(--radius-lg);
+      transition: all var(--transition-base);
+    }
+    .value-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+    .value-number {
+      font-size: var(--text-4xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--primary-orange);
+      opacity: 0.3;
+      line-height: 1;
+    }
+    .value-content h3 {
+      font-size: var(--text-lg);
+      margin-bottom: 8px;
+    }
+    .value-content p {
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      padding: 80px 0;
+      background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+      color: white;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-size: var(--text-4xl);
+      margin-bottom: 16px;
+    }
+    .cta-section p {
+      font-size: var(--text-lg);
+      opacity: 0.9;
+      margin-bottom: 32px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    @media (max-width: 1023px) {
+      .about-hero-content,
+      .story-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .about-hero-image { order: -1; }
+      .experience-badge {
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .mission-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .story-stats { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 639px) {
+      .about-hero-text h1 { font-size: var(--text-3xl); }
+      .team-grid { grid-template-columns: 1fr; max-width: 300px; margin: 0 auto; }
+      .values-grid { grid-template-columns: 1fr; }
+      .story-stats { grid-template-columns: 1fr; text-align: center; }
+      .cta-buttons { flex-direction: column; }
+    }
+    /* Nav Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-action-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-full);
+      background: #FFF4F0;
+      color: #FF6B35;
+      transition: all var(--transition-fast);
+      border: 2px solid #FFE4D6;
+    }
+    .nav-action-btn:hover {
+      background: #FF6B35;
+      border-color: #FF6B35;
+      color: white;
+    }
+    .nav-action-btn:hover svg {
+      stroke: white;
+    }
+    .nav-action-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: #FF6B35;
+    }
+    .favorites-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 20px;
+      height: 20px;
+      background: #FF6B35;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid white;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .favorites-count:empty,
+    .favorites-count[data-count="0"] {
+      display: none;
+    }
+    .theme-toggle .moon-icon {
+      display: none;
+    }
+    [data-theme="dark"] .theme-toggle .sun-icon {
+      display: none;
+    }
+    [data-theme="dark"] .theme-toggle .moon-icon {
+      display: block;
+    }
+    [data-theme="dark"] .nav-action-btn {
+      background: #2D2D2D;
+      border-color: #404040;
+      color: #FF6B35;
+    }
+    [data-theme="dark"] .nav-action-btn svg {
+      stroke: #FF6B35;
+    }
+    [data-theme="dark"] .nav-action-btn:hover {
+      background: #FF6B35;
+      border-color: #FF6B35;
+    }
+    [data-theme="dark"] .nav-action-btn:hover svg {
+      stroke: white;
+    }
+    @media (max-width: 639px) {
+      .nav-actions {
+        gap: 6px;
+      }
+      .nav-action-btn {
+        width: 36px;
+        height: 36px;
+      }
+      .nav-action-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar scrolled">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path>
+          <circle cx="7" cy="17" r="2"></circle>
+          <circle cx="17" cy="17" r="2"></circle>
+        </svg>
+        AutoHub
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="listings.html" class="nav-link">Cars</a></li>
+        <li><a href="about.html" class="nav-link active">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="favorites.html" class="nav-action-btn" id="nav-favorites" aria-label="Favorites">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="favorites-count" id="favorites-count">0</span>
+        </a>
+        <button class="nav-action-btn theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="listings.html" class="nav-link">Cars</a>
+    <a href="about.html" class="nav-link active">About</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </div>
+
+  <!-- About Hero -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="about-hero-content">
+        <div class="about-hero-text scroll-animate">
+          <h1>Driving Dreams Since 2015</h1>
+          <p>AutoHub is Nigeria's premier car dealership, connecting buyers with quality vehicles from trusted dealers. We believe everyone deserves to drive their dream car, and we're here to make that happen.</p>
+          <p>With over 500 vehicles in our inventory and partnerships with 20+ dealerships across Nigeria, we've helped thousands of customers find their perfect ride.</p>
+          <a href="listings.html" class="btn btn-primary btn-lg">Browse Our Cars</a>
+        </div>
+        <div class="about-hero-image scroll-animate">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600&h=400&fit=crop" alt="AutoHub Showroom">
+          <div class="experience-badge">
+            <span class="number">9+</span>
+            <span class="label">Years Experience</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="mission-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">What Drives Us</h2>
+        <p class="section-subtitle">Our commitment to excellence in every interaction</p>
+      </div>
+      <div class="mission-grid">
+        <div class="mission-card scroll-animate stagger-1">
+          <div class="mission-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3>Trust & Transparency</h3>
+          <p>Every vehicle in our inventory undergoes rigorous inspection. We provide complete history reports and honest pricing with no hidden fees.</p>
+        </div>
+        <div class="mission-card scroll-animate stagger-2">
+          <div class="mission-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+              <line x1="9" y1="9" x2="9.01" y2="9"></line>
+              <line x1="15" y1="9" x2="15.01" y2="9"></line>
+            </svg>
+          </div>
+          <h3>Customer First</h3>
+          <p>Your satisfaction is our priority. From browsing to purchase, our team is dedicated to providing exceptional service every step of the way.</p>
+        </div>
+        <div class="mission-card scroll-animate stagger-3">
+          <div class="mission-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <h3>Quality Assured</h3>
+          <p>We partner only with verified dealers who share our commitment to quality. Every car meets our strict standards before listing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="story-section">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-image scroll-animate">
+          <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=450&fit=crop" alt="Our Story">
+        </div>
+        <div class="story-content scroll-animate">
+          <h2>Our Story</h2>
+          <p>AutoHub was founded in 2015 with a simple mission: to transform the car buying experience in Nigeria. We saw an industry plagued by mistrust and decided to do things differently.</p>
+          <p>Starting with just 10 cars and a small team, we've grown into one of Nigeria's most trusted automotive marketplaces. Our success is built on the relationships we've formed with both dealers and customers.</p>
+          <p>Today, we continue to innovate, bringing technology and transparency to an industry that desperately needed both.</p>
+          <div class="story-stats">
+            <div class="story-stat">
+              <h4>500+</h4>
+              <p>Vehicles Listed</p>
+            </div>
+            <div class="story-stat">
+              <h4>1000+</h4>
+              <p>Happy Customers</p>
+            </div>
+            <div class="story-stat">
+              <h4>20+</h4>
+              <p>Partner Dealers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Meet Our Team</h2>
+        <p class="section-subtitle">The passionate people behind AutoHub</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card scroll-animate stagger-1">
+          <div class="team-image">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&fit=crop" alt="Chukwuemeka Obi">
+            <div class="team-social">
+              <a href="#" aria-label="LinkedIn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+              <a href="#" aria-label="Twitter">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>Chukwuemeka Obi</h3>
+          <p>Founder & CEO</p>
+        </div>
+        <div class="team-card scroll-animate stagger-2">
+          <div class="team-image">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop" alt="Adaeze Nwosu">
+            <div class="team-social">
+              <a href="#" aria-label="LinkedIn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+              <a href="#" aria-label="Twitter">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>Adaeze Nwosu</h3>
+          <p>Operations Director</p>
+        </div>
+        <div class="team-card scroll-animate stagger-3">
+          <div class="team-image">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop" alt="Olumide Adeyemi">
+            <div class="team-social">
+              <a href="#" aria-label="LinkedIn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+              <a href="#" aria-label="Twitter">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>Olumide Adeyemi</h3>
+          <p>Sales Manager</p>
+        </div>
+        <div class="team-card scroll-animate stagger-4">
+          <div class="team-image">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop" alt="Funke Balogun">
+            <div class="team-social">
+              <a href="#" aria-label="LinkedIn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+              <a href="#" aria-label="Twitter">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <h3>Funke Balogun</h3>
+          <p>Customer Success</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="values-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Our Core Values</h2>
+        <p class="section-subtitle">The principles that guide everything we do</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card scroll-animate stagger-1">
+          <div class="value-number">01</div>
+          <div class="value-content">
+            <h3>Integrity</h3>
+            <p>We believe in honest dealings. Every car listing is accurate, every price is fair, and every promise is kept.</p>
+          </div>
+        </div>
+        <div class="value-card scroll-animate stagger-2">
+          <div class="value-number">02</div>
+          <div class="value-content">
+            <h3>Innovation</h3>
+            <p>We continuously improve our platform and processes to make car buying easier and more enjoyable.</p>
+          </div>
+        </div>
+        <div class="value-card scroll-animate stagger-3">
+          <div class="value-number">03</div>
+          <div class="value-content">
+            <h3>Excellence</h3>
+            <p>We strive for excellence in everything - from the cars we list to the service we provide.</p>
+          </div>
+        </div>
+        <div class="value-card scroll-animate stagger-4">
+          <div class="value-number">04</div>
+          <div class="value-content">
+            <h3>Community</h3>
+            <p>We're building more than a business - we're creating a community of car enthusiasts and trusted dealers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Find Your Dream Car?</h2>
+      <p>Browse our extensive collection of quality vehicles and let us help you drive home happy.</p>
+      <div class="cta-buttons">
+        <a href="listings.html" class="btn btn-white btn-lg">Browse Cars</a>
+        <a href="contact.html" class="btn btn-outline btn-lg" style="border-color: white; color: white;">Contact Us</a>
+      </div>
+    </div>
+  </section>
+""
+  <!--
+ Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path>
+              <circle cx="7" cy="17" r="2"></circle>
+              <circle cx="17" cy="17" r="2"></circle>
+            </svg>
+            AutoHub
+          </a>
+          <p>Your trusted partner in finding the perfect vehicle since 2015.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="listings.html">Browse Cars</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Contact Info</h4>
+          <div class="footer-contact">
+            <p>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              +234 916 660 1781
+            </p>
+            <p>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              abdulabubakar2510@gmail.com
+            </p>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title">Follow Us</h4>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              </svg>
+            </a>
+            <a href="https://wa.me/2349166601781" class="social-link" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 AutoHub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

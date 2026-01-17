@@ -1,0 +1,527 @@
+/* Global Styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-regular);
+    color: var(--text-dark);
+    background-color: var(--light-bg);
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Section */
+.section {
+    padding: var(--section-padding) 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    font-size: var(--text-lg);
+    color: var(--text-light);
+}
+
+/* Typography */
+h1 {
+    font-size: var(--text-5xl);
+    font-weight: var(--font-weight-bold);
+}
+
+h2 {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-weight-semibold);
+}
+
+h3 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-semibold);
+}
+
+h4 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Links */
+a {
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--primary-orange);
+}
+
+/* Images */
+img {
+    height: auto;
+}
+
+/* Form Elements */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: var(--text-base);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    background-color: var(--light-bg);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-orange);
+    box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-light);
+}
+
+select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Checkbox & Radio */
+.checkbox-wrapper,
+.radio-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.checkbox-wrapper input,
+.radio-wrapper input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-orange);
+    cursor: pointer;
+}
+
+/* Error States */
+.input-error {
+    border-color: var(--error-red) !important;
+}
+
+.error-message {
+    color: var(--error-red);
+    font-size: var(--text-sm);
+    margin-top: 4px;
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    gap: var(--grid-gap);
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Flex utilities */
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.gap-1 {
+    gap: 8px;
+}
+
+.gap-2 {
+    gap: 16px;
+}
+
+.gap-3 {
+    gap: 24px;
+}
+
+/* Text utilities */
+.text-center {
+    text-align: center;
+}
+
+.text-orange {
+    color: var(--primary-orange);
+}
+
+.text-light {
+    color: var(--text-light);
+}
+
+.font-bold {
+    font-weight: var(--font-weight-bold);
+}
+
+.font-semibold {
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Background utilities */
+.bg-light-orange {
+    background-color: var(--light-orange);
+}
+
+.bg-dark {
+    background-color: var(--dark-bg);
+}
+
+/* Visibility */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Dark Mode Styles */
+[data-theme="dark"] body {
+  background-color: #0D0D0D;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .navbar {
+  background-color: transparent;
+}
+
+[data-theme="dark"] .navbar.scrolled {
+  background-color: #1A1A1A;
+  border-bottom: 1px solid #2D2D2D;
+}
+
+[data-theme="dark"] .logo {
+  color: var(--primary-orange);
+}
+
+[data-theme="dark"] .nav-link {
+  color: #E5E5E5;
+}
+
+[data-theme="dark"] .nav-link:hover,
+[data-theme="dark"] .nav-link.active {
+  color: var(--primary-orange);
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .car-card,
+[data-theme="dark"] .filter-card,
+[data-theme="dark"] .modal,
+[data-theme="dark"] .contact-form-card,
+[data-theme="dark"] .contact-card,
+[data-theme="dark"] .testimonial-card,
+[data-theme="dark"] .mission-card,
+[data-theme="dark"] .value-card,
+[data-theme="dark"] .faq-item,
+[data-theme="dark"] .sticky-card {
+  background-color: #1A1A1A;
+  border: 1px solid #2D2D2D;
+}
+
+[data-theme="dark"] .search-bar {
+  background-color: #1A1A1A;
+  border: 1px solid #2D2D2D;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background-color: #0D0D0D;
+  border-color: #374151;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #6B7280;
+}
+
+[data-theme="dark"] .hero {
+  background: linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 100%);
+}
+
+[data-theme="dark"] .page-header {
+  background: linear-gradient(135deg, #1A1A1A 0%, #0D0D0D 100%);
+}
+
+[data-theme="dark"] .bg-light-orange,
+[data-theme="dark"] .values-section,
+[data-theme="dark"] .related-section,
+[data-theme="dark"] .map-section {
+  background-color: #111111;
+}
+
+[data-theme="dark"] .mobile-nav {
+  background-color: #1A1A1A;
+}
+
+[data-theme="dark"] .specs-table {
+  border-color: #2D2D2D;
+}
+
+[data-theme="dark"] .specs-table td {
+  border-color: #2D2D2D;
+  color: #E5E5E5;
+}
+
+[data-theme="dark"] .specs-table tr:nth-child(even) {
+  background-color: #111111;
+}
+
+[data-theme="dark"] .gallery-thumb {
+  border-color: #374151;
+}
+
+[data-theme="dark"] .gallery-thumb.active {
+  border-color: var(--primary-orange);
+}
+
+[data-theme="dark"] .car-card-favorite {
+  background-color: #1A1A1A;
+  border: 1px solid #2D2D2D;
+}
+
+[data-theme="dark"] .car-card-name,
+[data-theme="dark"] .section-title,
+[data-theme="dark"] .page-title,
+[data-theme="dark"] h1, 
+[data-theme="dark"] h2, 
+[data-theme="dark"] h3, 
+[data-theme="dark"] h4 {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .car-card-spec,
+[data-theme="dark"] .section-subtitle,
+[data-theme="dark"] .page-subtitle,
+[data-theme="dark"] .hero-subtitle,
+[data-theme="dark"] .text-light {
+  color: #9CA3AF;
+}
+
+[data-theme="dark"] p {
+  color: #D1D5DB;
+}
+
+[data-theme="dark"] .breadcrumb,
+[data-theme="dark"] .breadcrumb a {
+  color: #9CA3AF;
+}
+
+[data-theme="dark"] .btn-outline {
+  border-color: var(--primary-orange);
+  color: var(--primary-orange);
+}
+
+[data-theme="dark"] .btn-outline:hover {
+  background-color: var(--primary-orange);
+  color: white;
+}
+
+[data-theme="dark"] .filter-title,
+[data-theme="dark"] .filter-section label {
+  color: #E5E5E5;
+}
+
+[data-theme="dark"] .checkbox-wrapper,
+[data-theme="dark"] .radio-wrapper {
+  color: #D1D5DB;
+}
+
+[data-theme="dark"] .results-bar span {
+  color: #9CA3AF;
+}
+
+[data-theme="dark"] .view-toggle button {
+  background-color: #1A1A1A;
+  border-color: #374151;
+  color: #E5E5E5;
+}
+
+[data-theme="dark"] .view-toggle button.active {
+  background-color: var(--primary-orange);
+  color: white;
+}
+
+[data-theme="dark"] .faq-question {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .faq-question:hover {
+  background-color: #1A1A1A;
+}
+
+[data-theme="dark"] .faq-answer p {
+  color: #9CA3AF;
+}
+
+[data-theme="dark"] .contact-card-content h3 {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .contact-card-content p,
+[data-theme="dark"] .contact-card-content a {
+  color: #9CA3AF;
+}
+
+[data-theme="dark"] .contact-card-content a:hover {
+  color: var(--primary-orange);
+}
+
+[data-theme="dark"] .whatsapp-card {
+  background-color: var(--whatsapp-green) !important;
+  border: none !important;
+}
+
+[data-theme="dark"] .whatsapp-card h3,
+[data-theme="dark"] .whatsapp-card p {
+  color: white !important;
+}
+
+[data-theme="dark"] .key-detail {
+  color: #D1D5DB;
+}
+
+[data-theme="dark"] .key-detail strong {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .dealer-info p {
+  color: #9CA3AF;
+}
+
+[data-theme="dark"] .step-description,
+[data-theme="dark"] .mission-card p,
+[data-theme="dark"] .value-content p {
+  color: #9CA3AF;
+}
+
+[data-theme="dark"] .step-title,
+[data-theme="dark"] .mission-card h3,
+[data-theme="dark"] .value-content h3 {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .testimonial-text {
+  color: #D1D5DB;
+}
+
+[data-theme="dark"] .testimonial-author span {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .hero-card {
+  background-color: #1A1A1A;
+  border: 1px solid #2D2D2D;
+}
+
+[data-theme="dark"] .hero-card-text {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .hero-card-label {
+  color: #9CA3AF;
+}
+
+[data-theme="dark"] .nav-action-btn {
+  color: #E5E5E5;
+}
+
+[data-theme="dark"] .nav-action-btn:hover {
+  background-color: rgba(255, 107, 53, 0.2);
+}
+
+[data-theme="dark"] .empty-favorites h2 {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .empty-favorites p {
+  color: #9CA3AF;
+}
+
+[data-theme="dark"] .car-list-description {
+  color: #9CA3AF;
+}
+
+[data-theme="dark"] .about-hero {
+  background: linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 100%);
+}
+
+[data-theme="dark"] .experience-badge {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .footer {
+  background-color: #0A0A0A;
+}
+
+[data-theme="dark"] .footer-brand p,
+[data-theme="dark"] .footer-links a,
+[data-theme="dark"] .footer-contact p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="dark"] .char-counter {
+  color: #9CA3AF;
+}
